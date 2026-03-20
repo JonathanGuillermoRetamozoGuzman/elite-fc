@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITE FC — Los Clubes de Fútbol Más Poderosos del Mundo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold:   #c9a84c;
+            --gold-lt:#e8c87a;
+            --gold-dk:#8a6e2f;
+            --bg0:    #07070f;
+            --bg1:    #0e0e1a;
+            --bgc:    #12121f;
+            --bgch:   #181828;
+            --txt:    #f0ede8;
+            --txt2:   #8a8a9a;
+            --txt3:   #3e3e52;
+            --bdr:    rgba(201,168,76,.13);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg0);
+            color: var(--txt);
+            font-family: 'Barlow', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Noise overlay */
+        body::after {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 9000; opacity: .5;
+        }
+
+        /* Custom cursor */
+        #cur  { position:fixed;width:7px;height:7px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s ease;mix-blend-mode:difference; }
+        #curR { position:fixed;width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:.55;transition:width .3s,height .3s,opacity .3s; }
+
+        /* ── Nav ── */
+        nav {
+            position: fixed; top:0; left:0; right:0; z-index:500;
+            padding: 1.6rem 4rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all .4s ease;
+        }
+        nav.scrolled {
+            background: rgba(7,7,15,.94);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--bdr);
+            padding: 1rem 4rem;
+        }
+        .nav-logo { font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.15em;color:var(--gold);text-decoration:none; }
+        .nav-logo span { color:var(--txt); }
+        .nav-links { display:flex;gap:2.5rem;list-style:none; }
+        .nav-links a { font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--txt2);text-decoration:none;transition:color .3s; }
+        .nav-links a:hover { color:var(--gold); }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex; align-items: center; gap: .4rem;
+            background: none; border: 1px solid var(--bdr);
+            padding: .45rem .9rem; cursor: none;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: .78rem; letter-spacing: .2em;
+            transition: border-color .3s;
+        }
+        .lang-toggle:hover { border-color: var(--gold); }
+        .lang-opt { color: var(--txt3); transition: color .25s; }
+        .lang-opt.active { color: var(--gold); font-weight: 600; }
+        .lang-sep { color: var(--txt3); font-size: .7rem; }
+
+        .nav-right { display:flex;align-items:center;gap:1.2rem; }
+        .nav-cta { font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bg0);background:var(--gold);padding:.6rem 1.6rem;text-decoration:none;transition:background .3s; }
+        .nav-cta:hover { background:var(--gold-lt); }
+        .nav-ham { display:none;flex-direction:column;gap:5px; }
+        .nav-ham span { display:block;width:24px;height:1px;background:var(--txt); }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 0 4rem; position: relative; overflow: hidden;
+        }
+        .hero-bg {
+            position:absolute;inset:0;
+            background:
+                radial-gradient(ellipse 80% 60% at 68% 50%, rgba(201,168,76,.065) 0%, transparent 58%),
+                radial-gradient(ellipse 55% 80% at 8% 80%,  rgba(20,20,70,.45) 0%, transparent 60%);
+        }
+        .hero-grid {
+            position:absolute;inset:0;
+            background-image:
+                linear-gradient(rgba(201,168,76,.038) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201,168,76,.038) 1px, transparent 1px);
+            background-size: 58px 58px;
+            mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 35%, transparent 72%);
+        }
+        .hero-ghost { position:absolute;right:-4rem;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:38vw;color:rgba(201,168,76,.028);line-height:1;pointer-events:none;user-select:none; }
+
+        .hero-eye {
+            font-family:'Barlow Condensed',sans-serif;font-size:.78rem;
+            letter-spacing:.42em;text-transform:uppercase;color:var(--gold);
+            margin-bottom:1.4rem;display:flex;align-items:center;gap:1rem;
+            opacity:0;transform:translateY(18px);animation:fadeUp .8s ease .3s forwards;
+        }
+        .hero-eye::before { content:'';display:block;width:38px;height:1px;background:var(--gold); }
+
+        .hero-title {
+            font-family:'Bebas Neue',sans-serif;
+            font-size:clamp(5rem,11.5vw,11rem);line-height:.9;letter-spacing:.025em;
+            opacity:0;transform:translateY(28px);animation:fadeUp .85s ease .48s forwards;
+        }
+        .hero-title .acc { color:var(--gold); }
+        .hero-title .out { -webkit-text-stroke:1px rgba(240,237,232,.28);color:transparent; }
+
+        .hero-sub {
+            font-family:'Barlow Condensed',sans-serif;
+            font-size:clamp(.95rem,2vw,1.35rem);font-weight:300;
+            letter-spacing:.06em;color:var(--txt2);max-width:580px;
+            margin-top:1.4rem;margin-bottom:2.8rem;line-height:1.55;
+            opacity:0;transform:translateY(18px);animation:fadeUp .8s ease .68s forwards;
+        }
+        .hero-btns {
+            display:flex;gap:1.5rem;align-items:center;
+            opacity:0;transform:translateY(18px);animation:fadeUp .8s ease .88s forwards;
+        }
+        .btn-p { font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bg0);background:var(--gold);padding:.95rem 2.4rem;text-decoration:none;position:relative;overflow:hidden;transition:all .3s;display:inline-block; }
+        .btn-p::after { content:'';position:absolute;inset:0;background:var(--gold-lt);transform:translateX(-100%);transition:transform .35s ease; }
+        .btn-p:hover::after { transform:translateX(0); }
+        .btn-p span { position:relative;z-index:1; }
+        .btn-s { font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--txt);text-decoration:none;display:flex;align-items:center;gap:.5rem;transition:color .3s; }
+        .btn-s:hover { color:var(--gold); }
+        .btn-s i { font-size:.68rem; }
+
+        .hero-nums { position:absolute;bottom:3rem;right:4rem;display:flex;gap:3rem;opacity:0;animation:fadeUp .8s ease 1.1s forwards; }
+        .h-stat-n { font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--gold);line-height:1;text-align:right; }
+        .h-stat-l { font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--txt3);margin-top:.2rem;text-align:right; }
+
+        .scroll-ind { position:absolute;bottom:3rem;left:4rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fadeUp .8s ease 1.3s forwards; }
+        .scroll-ind span { font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--txt3);writing-mode:vertical-rl; }
+        .scroll-line { width:1px;height:56px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scPulse 2.2s ease-in-out infinite; }
+
+        /* ── Sections ── */
+        section { padding:7rem 4rem;position:relative; }
+        .sec-eye { font-family:'Barlow Condensed',sans-serif;font-size:.74rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:1rem; }
+        .sec-eye::after { content:'';display:block;width:50px;height:1px;background:var(--gold); }
+        .sec-title { font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);line-height:.92;letter-spacing:.025em; }
+        .sec-title .dim { color:var(--txt3); }
+        .sec-hd { margin-bottom:3.5rem; }
+
+        /* ── Teams ── */
+        .teams-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px; }
+        .tc { background:var(--bgc);padding:2.4rem;position:relative;overflow:hidden;transition:background .4s; }
+        .tc::before { content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--tc,var(--gold));transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.4,0,.2,1); }
+        .tc::after { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 110%, rgba(var(--tc-rgb,201,168,76),.09) 0%, transparent 65%);opacity:0;transition:opacity .4s; }
+        .tc:hover { background:var(--bgch); }
+        .tc:hover::before { transform:scaleY(1); }
+        .tc:hover::after  { opacity:1; }
+        .tc-head { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.4rem; }
+        .tc-flag { font-size:2.3rem;line-height:1; }
+        .tc-rank { font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:rgba(240,237,232,.05);line-height:1; }
+        .tc-name { font-family:'Bebas Neue',sans-serif;font-size:1.75rem;letter-spacing:.05em;line-height:1;margin-bottom:.3rem;transition:color .3s; }
+        .tc:hover .tc-name { color:var(--tc,var(--gold)); }
+        .tc-league { font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--txt3);margin-bottom:1.3rem; }
+        .tc-div { height:1px;background:var(--bdr);margin-bottom:1.3rem; }
+        .tc-pl-lbl { font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--txt3);margin-bottom:.7rem; }
+        .tc-pl { display:flex;flex-direction:column;gap:.45rem; }
+        .tc-pl-item { display:flex;align-items:center;gap:.75rem;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:500;letter-spacing:.05em; }
+        .tc-pl-item::before { content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--tc,var(--gold));flex-shrink:0; }
+        .tc-trophy { position:absolute;bottom:1.4rem;right:2rem;font-size:.66rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:.1em;color:var(--txt3);display:flex;align-items:center;gap:.4rem; }
+        .tc-trophy i { color:var(--tc,var(--gold)); }
+
+        /* ── Quote ── */
+        .quote-sec { text-align:center;padding:6rem 4rem;position:relative;overflow:hidden;background:var(--bg1); }
+        .q-bg { position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 50% 50%,rgba(201,168,76,.048) 0%,transparent 70%); }
+        .q-mark { position:absolute;top:-2rem;left:50%;transform:translateX(-50%);font-family:'Bebas Neue',sans-serif;font-size:18rem;color:rgba(201,168,76,.035);line-height:.8;pointer-events:none; }
+        .q-text { font-family:'Bebas Neue',sans-serif;font-size:clamp(1.9rem,4.5vw,3.8rem);line-height:1.1;max-width:860px;margin:0 auto 1.6rem;position:relative; }
+        .q-text .hl { color:var(--gold); }
+        .q-by { font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;color:var(--txt3);position:relative; }
+
+        /* ── Players ── */
+        .players-sec { background:var(--bg0); }
+        .players-grid { display:grid;grid-template-columns:repeat(5,1fr);gap:1.5px;margin-top:3rem; }
+        .pc { background:var(--bgc);padding:2.4rem 2rem;position:relative;overflow:hidden;transition:background .4s; }
+        .pc:hover { background:var(--bgch); }
+        .pc-num { position:absolute;top:.8rem;right:1.2rem;font-family:'Bebas Neue',sans-serif;font-size:5.5rem;color:rgba(240,237,232,.04);line-height:1; }
+        .pc-pos { font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:1.8rem; }
+        .pc-first { font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.18em;color:var(--txt2);line-height:1; }
+        .pc-last  { font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.04em;line-height:1;margin-bottom:.3rem; }
+        .pc-club  { font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--txt3);margin-bottom:1.4rem; }
+        .pc-nat   { display:flex;align-items:center;gap:.6rem;font-family:'Barlow Condensed',sans-serif;font-size:.74rem;letter-spacing:.1em;color:var(--txt2); }
+        .pc-stats { display:flex;gap:1.2rem;margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--bdr); }
+        .pc-sv { font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--gold);line-height:1; }
+        .pc-sl { font-family:'Barlow Condensed',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--txt3);margin-top:.2rem; }
+
+        /* ── Stats ── */
+        .stats-sec { padding:0; }
+        .stats-inner { display:grid;grid-template-columns:1fr 1fr;min-height:520px; }
+        .stats-copy { padding:7rem 4rem;background:linear-gradient(135deg,var(--bg1) 0%,var(--bg0) 100%);display:flex;flex-direction:column;justify-content:center; }
+        .stats-copy p { font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;color:var(--txt2);margin-top:1.5rem;max-width:400px;line-height:1.65;letter-spacing:.03em; }
+        .stats-nums { padding:7rem 4rem;background:var(--gold);display:grid;grid-template-columns:1fr 1fr;gap:0; }
+        .sb { padding:2.8rem;border-right:1px solid rgba(7,7,15,.14);border-bottom:1px solid rgba(7,7,15,.14); }
+        .sb:nth-child(even) { border-right:none; }
+        .sb:nth-child(3),.sb:nth-child(4) { border-bottom:none; }
+        .sb-big   { font-family:'Bebas Neue',sans-serif;font-size:4.8rem;color:var(--bg0);line-height:1;margin-bottom:.4rem; }
+        .sb-label { font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(7,7,15,.48); }
+
+        /* ── CTA ── */
+        .cta-band { background:var(--bg1);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:5rem 4rem;display:flex;align-items:center;justify-content:space-between;gap:3rem; }
+        .cta-band h3 { font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1; }
+        .cta-band h3 span { color:var(--gold); }
+        .cta-band p  { font-family:'Barlow Condensed',sans-serif;font-size:1rem;color:var(--txt2);margin-top:.6rem;max-width:480px;line-height:1.5;letter-spacing:.04em; }
+
+        /* ── Footer ── */
+        footer { background:var(--bg1);padding:3.5rem 4rem;border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center; }
+        .ft-logo { font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.1em;color:var(--gold); }
+        .ft-logo span { color:var(--txt3); }
+        .ft-copy { font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.15em;color:var(--txt3);text-align:center; }
+        .ft-links { display:flex;gap:2rem;list-style:none; }
+        .ft-links a { font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--txt3);text-decoration:none;transition:color .3s; }
+        .ft-links a:hover { color:var(--gold); }
+
+        /* ── Nations ranking ── */
+        .nations-sec { background:var(--bg1); }
+        .nations-ranking { display:flex;flex-direction:column;gap:1.5px;margin-top:3rem; }
+        .nr {
+            background:var(--bgc);padding:1.8rem 2.5rem;
+            display:grid;grid-template-columns:4.5rem 1fr auto;
+            align-items:center;gap:2rem;
+            position:relative;overflow:hidden;transition:background .4s;
+        }
+        .nr::before { content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--nc,var(--gold));transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.4,0,.2,1); }
+        .nr:hover { background:var(--bgch); }
+        .nr:hover::before { transform:scaleY(1); }
+        .nr-rank { font-family:'Bebas Neue',sans-serif;font-size:3rem;color:rgba(240,237,232,.05);line-height:1;text-align:center; }
+        .nr-info { display:flex;align-items:center;gap:1.4rem; }
+        .nr-flag { font-size:2.4rem;line-height:1;flex-shrink:0; }
+        .nr-country { font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.04em;line-height:1;transition:color .3s; }
+        .nr:hover .nr-country { color:var(--nc,var(--gold)); }
+        .nr-years { font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--txt3);margin-top:.3rem; }
+        .nr-cups { display:flex;flex-direction:column;align-items:flex-end;gap:.25rem; }
+        .nr-cups-num { font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--nc,var(--gold));line-height:1; }
+        .nr-cups-lbl { font-family:'Barlow Condensed',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--txt3); }
+        .nr-stars { display:flex;gap:.2rem; }
+        .nr-stars i { color:var(--nc,var(--gold));font-size:.8rem; }
+        .nr-bar-wrap { position:absolute;bottom:0;left:0;right:0;height:2px;background:rgba(201,168,76,.08); }
+        .nr-bar { height:100%;background:var(--nc,var(--gold));transition:width 1.4s cubic-bezier(.4,0,.2,1);width:0; }
+
+        /* ── Legends ── */
+        .legends-sec { background:var(--bg0); }
+        .legends-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:3rem; }
+        .lc { background:var(--bgc);padding:2.5rem;position:relative;overflow:hidden;transition:background .4s; }
+        .lc::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.4,0,.2,1); }
+        .lc:hover { background:var(--bgch); }
+        .lc:hover::before { transform:scaleX(1); }
+        .lc-head { display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.4rem; }
+        .lc-nat { font-size:2rem;line-height:1; }
+        .lc-era { font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:var(--txt3);border:1px solid var(--bdr);padding:.2rem .6rem; }
+        .lc-name-first { font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.15em;color:var(--txt2);line-height:1; }
+        .lc-name-last  { font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:.04em;line-height:1;margin-bottom:.4rem; }
+        .lc-club { font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--txt3);margin-bottom:1.4rem; }
+        .lc-awards { display:flex;flex-direction:column;gap:.55rem;padding-top:1.4rem;border-top:1px solid var(--bdr); }
+        .lc-award { display:flex;align-items:center;justify-content:space-between; }
+        .lc-award-name { font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:.06em;color:var(--txt2);display:flex;align-items:center;gap:.6rem; }
+        .lc-award-name i { color:var(--gold);font-size:.72rem;width:14px;text-align:center; }
+        .lc-award-val { font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:var(--gold); }
+        @media(max-width:1100px){ .legends-grid { grid-template-columns:repeat(2,1fr); } }
+        @media(max-width:700px) { .legends-grid { grid-template-columns:1fr; } .nr { grid-template-columns:3rem 1fr auto;gap:1rem;padding:1.4rem 1.5rem; } }
+
+        /* ── Lang transition ── */
+        .lang-fade { opacity:0;transition:opacity .25s ease; }
+        .lang-fade.visible { opacity:1; }
+
+        /* ── Reveal ── */
+        .rev { opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease; }
+        .rev.in { opacity:1;transform:translateY(0); }
+        .d1 { transition-delay:.08s; }
+        .d2 { transition-delay:.16s; }
+        .d3 { transition-delay:.24s; }
+        .d4 { transition-delay:.32s; }
+
+        /* ── Keyframes ── */
+        @keyframes fadeUp  { to { opacity:1;transform:translateY(0); } }
+        @keyframes scPulse { 0%,100%{opacity:1;height:56px} 50%{opacity:.25;height:28px} }
+
+        /* ── Responsive ── */
+        @media(max-width:1300px){
+            .teams-grid   { grid-template-columns:repeat(2,1fr); }
+            .players-grid { grid-template-columns:repeat(3,1fr); }
+        }
+        @media(max-width:900px){
+            nav,nav.scrolled { padding:1.4rem 2rem; }
+            nav.scrolled     { padding:1rem 2rem; }
+            .nav-links { display:none; }
+            .nav-ham { display:flex; }
+            .hero { padding-left:2rem;padding-right:2rem; }
+            section { padding:5rem 2rem; }
+            .teams-grid   { grid-template-columns:1fr; }
+            .players-grid { grid-template-columns:repeat(2,1fr); }
+            .stats-inner  { grid-template-columns:1fr; }
+            .stats-nums   { padding:4rem 2rem; }
+            .hero-nums,.scroll-ind { display:none; }
+            .cta-band { flex-direction:column;text-align:center;padding:4rem 2rem; }
+            footer    { flex-direction:column;gap:1.8rem;text-align:center;padding:3rem 2rem; }
+        }
+        @media(max-width:600px){
+            .players-grid { grid-template-columns:1fr; }
+            .stats-nums   { grid-template-columns:1fr; }
+            .sb:nth-child(odd) { border-right:none; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+    <a href="#" class="nav-logo">ELITE<span>FC</span></a>
+    <ul class="nav-links">
+        <li><a href="#clubs"    data-i18n="nav.clubs">Clubes</a></li>
+        <li><a href="#mundial"  data-i18n="nav.mundial">Mundial</a></li>
+        <li><a href="#players"  data-i18n="nav.players">Jugadores</a></li>
+        <li><a href="#leyendas" data-i18n="nav.legends">Leyendas</a></li>
+        <li><a href="#stats"    data-i18n="nav.stats">Estadísticas</a></li>
+    </ul>
+    <div class="nav-right">
+        <button class="lang-toggle" id="langToggle" aria-label="Cambiar idioma">
+            <span class="lang-opt active" data-lang="es">ES</span>
+            <span class="lang-sep">|</span>
+            <span class="lang-opt" data-lang="en">EN</span>
+        </button>
+        <a href="#clubs" class="nav-cta" data-i18n="nav.cta">Explorar</a>
+        <div class="nav-ham"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-ghost">1</div>
+
+    <div class="hero-eye" data-i18n="hero.eye">La Élite del Fútbol Mundial</div>
+    <h1 class="hero-title" data-i18n-html="hero.title">
+        LOS<br><span class="acc">MEJORES</span><br><span class="out">DEL MUNDO</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero.sub">
+        Ocho naciones. Ocho dinastías. Los clubes que definen el fútbol al más alto nivel — y los extraordinarios jugadores que los llevan ahí.
+    </p>
+    <div class="hero-btns">
+        <a href="#clubs" class="btn-p"><span data-i18n="hero.btn.primary">Explorar los Clubes</span></a>
+        <a href="#players" class="btn-s"><span data-i18n="hero.btn.secondary">Mejores Jugadores</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="scroll-ind">
+        <div class="scroll-line"></div>
+        <span data-i18n="hero.scroll">Bajar</span>
+    </div>
+
+    <div class="hero-nums">
+        <div><div class="h-stat-n">8</div><div class="h-stat-l" data-i18n="hero.stat.nations">Naciones</div></div>
+        <div><div class="h-stat-n">100+</div><div class="h-stat-l" data-i18n="hero.stat.trophies">Trofeos</div></div>
+        <div><div class="h-stat-n">24</div><div class="h-stat-l" data-i18n="hero.stat.stars">Estrellas</div></div>
+    </div>
+</section>
+
+<!-- ═══ CLUBS ═══ -->
+<section id="clubs">
+    <div class="sec-hd rev">
+        <div class="sec-eye" data-i18n="clubs.eye">Clubes Dominantes</div>
+        <h2 class="sec-title" data-i18n-html="clubs.title">LOS <span class="dim">OCHO</span> ÉLITE</h2>
+    </div>
+
+    <div class="teams-grid">
+
+        <!-- Real Madrid -->
+        <div class="tc rev" style="--tc:#c5a028;--tc-rgb:197,160,40">
+            <div class="tc-head"><div class="tc-flag">🇪🇸</div><div class="tc-rank">01</div></div>
+            <div class="tc-name">REAL MADRID</div>
+            <div class="tc-league" data-i18n="league.rm">España · La Liga</div>
+            <div class="tc-div"></div>
+            <div class="tc-pl-lbl" data-i18n="clubs.pl-lbl">Jugadores Clave</div>
+            <div class="tc-pl">
+                <div class="tc-pl-item">Vinicius Jr.</div>
+                <div class="tc-pl-item">Jude Bellingham</div>
+                <div class="tc-pl-item">Kylian Mbappé</div>
+            </div>
+            <div class="tc-trophy"><i class="fa-solid fa-trophy"></i> 15× UEFA Champions League</div>
+        </div>
+
+        <!-- Man City -->
+        <div class="tc rev d1" style="--tc:#6CABDD;--tc-rgb:108,171,221">
+            <div class="tc-head"><div class="tc-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div><div class="tc-rank">02</div></div>
+            <div class="tc-name">MANCHESTER CITY</div>
+            <div class="tc-league" data-i18n="league.mc">Inglaterra · Premier League</div>
+            <div class="tc-div"></div>
+            <div class="tc-pl-lbl" data-i18n="clubs.pl-lbl">Jugadores Clave</div>
+            <div class="tc-pl">
+                <div class="tc-pl-item">Erling Haaland</div>
+                <div class="tc-pl-item">Kevin De Bruyne</div>
+                <div class="tc-pl-item">Rodri</div>
+            </div>
+            <div class="tc-trophy"><i class="fa-solid fa-trophy"></i> 1× UEFA Champions League</div>
+        </div>
+
+        <!-- Bayern -->
+        <div class="tc rev d2" style="--tc:#dc052d;--tc-rgb:220,5,45">
+            <div class="tc-head"><div class="tc-flag">🇩🇪</div><div class="tc-rank">03</div></div>
+            <div class="tc-name">BAYERN MUNICH</div>
+            <div class="tc-league" data-i18n="league.bay">Alemania · Bundesliga</div>
+            <div class="tc-div"></div>
+            <div class="tc-pl-lbl" data-i18n="clubs.pl-lbl">Jugadores Clave</div>
+            <div class="tc-pl">
+                <div class="tc-pl-item">Harry Kane</div>
+                <div class="tc-pl-item">Jamal Musiala</div>
+                <div class="tc-pl-item">Manuel Neuer</div>
+            </div>
+            <div class="tc-trophy"><i class="fa-solid fa-trophy"></i> 6× UEFA Champions League</div>
+        </div>
+
+        <!-- PSG -->
+        <div class="tc rev d3" style="--tc:#0050a0;--tc-rgb:0,80,160">
+            <div class="tc-head"><div class="tc-flag">🇫🇷</div><div class="tc-rank">04</div></div>
+            <div class="tc-name">PARIS SAINT-GERMAIN</div>
+            <div class="tc-league" data-i18n="league.psg">Francia · Ligue 1</div>
+            <div class="tc-div"></div>
+            <div class="tc-pl-lbl" data-i18n="clubs.pl-lbl">Jugadores Clave</div>
+            <div class="tc-pl">
+                <div class="tc-pl-item">Ousmane Dembélé</div>
+                <div class="tc-pl-item">Achraf Hakimi</div>
+                <div class="tc-pl-item">Gianluigi Donnarumma</div>
+            </div>
+            <div class="tc-trophy"><i class="fa-solid fa-trophy"></i> 12× Ligue 1</div>
+        </div>
+
+        <!-- Inter -->
+        <div class="tc rev" style="--tc:#0068A8;--tc-rgb:0,104,168">
+            <div class="tc-head"><div class="tc-flag">🇮🇹</div><div class="tc-rank">05</div></div>
+            <div class="tc-name">INTER MILAN</div>
+            <div class="tc-league" data-i18n="league.inter">Italia · Serie A</div>
+            <div class="tc-div"></div>
+            <div class="tc-pl-lbl" data-i18n="clubs.pl-lbl">Jugadores Clave</div>
+            <div class="tc-pl">
+                <div class="tc-pl-item">Lautaro Martínez</div>
+                <div class="tc-pl-item">Marcus Thuram</div>
+                <div class="tc-pl-item">Nicolò Barella</div>
+            </div>
+            <div class="tc-trophy"><i class="fa-solid fa-trophy"></i> 3× UEFA Champions League</div>
+        </div>
+
+        <!-- Flamengo -->
+        <div class="tc rev d1" style="--tc:#e8303a;--tc-rgb:232,48,58">
+            <div class="tc-head"><div class="tc-flag">🇧🇷</div><div class="tc-rank">06</div></div>
+            <div class="tc-name">FLAMENGO</div>
+            <div class="tc-league" data-i18n="league.fla">Brasil · Série A</div>
+            <div class="tc-div"></div>
+            <div class="tc-pl-lbl" data-i18n="clubs.pl-lbl">Jugadores Clave</div>
+            <div class="tc-pl">
+                <div class="tc-pl-item">Pedro</div>
+                <div class="tc-pl-item">Gerson</div>
+                <div class="tc-pl-item">Arrascaeta</div>
+            </div>
+            <div class="tc-trophy"><i class="fa-solid fa-trophy"></i> 2× Copa Libertadores</div>
+        </div>
+
+        <!-- River Plate -->
+        <div class="tc rev d2" style="--tc:#cc1010;--tc-rgb:204,16,16">
+            <div class="tc-head"><div class="tc-flag">🇦🇷</div><div class="tc-rank">07</div></div>
+            <div class="tc-name">RIVER PLATE</div>
+            <div class="tc-league" data-i18n="league.riv">Argentina · Liga Profesional</div>
+            <div class="tc-div"></div>
+            <div class="tc-pl-lbl" data-i18n="clubs.pl-lbl">Jugadores Clave</div>
+            <div class="tc-pl">
+                <div class="tc-pl-item">Miguel Borja</div>
+                <div class="tc-pl-item">Ignacio Fernández</div>
+                <div class="tc-pl-item">Nicolás De La Cruz</div>
+            </div>
+            <div class="tc-trophy"><i class="fa-solid fa-trophy"></i> 4× Copa Libertadores</div>
+        </div>
+
+        <!-- Al-Hilal -->
+        <div class="tc rev d3" style="--tc:#1a4fcf;--tc-rgb:26,79,207">
+            <div class="tc-head"><div class="tc-flag">🇸🇦</div><div class="tc-rank">08</div></div>
+            <div class="tc-name">AL-HILAL</div>
+            <div class="tc-league" data-i18n="league.alh">Arabia Saudita · Pro League</div>
+            <div class="tc-div"></div>
+            <div class="tc-pl-lbl" data-i18n="clubs.pl-lbl">Jugadores Clave</div>
+            <div class="tc-pl">
+                <div class="tc-pl-item">Neymar Jr.</div>
+                <div class="tc-pl-item">Sergej Milinković-Savić</div>
+                <div class="tc-pl-item">Malcom</div>
+            </div>
+            <div class="tc-trophy"><i class="fa-solid fa-trophy"></i> 4× AFC Champions League</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══ NATIONS ═══ -->
+<section id="mundial" class="nations-sec">
+    <div class="sec-hd rev">
+        <div class="sec-eye" data-i18n="nations.eye">Campeones del Mundo</div>
+        <h2 class="sec-title" data-i18n-html="nations.title">NACIONES CON<br><span class="dim">MÁS COPAS</span></h2>
+    </div>
+    <div class="nations-ranking">
+
+        <div class="nr rev" style="--nc:#009c3b">
+            <div class="nr-rank">01</div>
+            <div class="nr-info">
+                <div class="nr-flag">🇧🇷</div>
+                <div>
+                    <div class="nr-country" data-i18n="cn.brazil">Brasil</div>
+                    <div class="nr-years">1958 · 1962 · 1970 · 1994 · 2002</div>
+                </div>
+            </div>
+            <div class="nr-cups">
+                <div class="nr-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <div class="nr-cups-num">5</div>
+                <div class="nr-cups-lbl" data-i18n="nations.lbl">Copas del Mundo</div>
+            </div>
+            <div class="nr-bar-wrap"><div class="nr-bar" data-pct="100"></div></div>
+        </div>
+
+        <div class="nr rev d1" style="--nc:#dd0000">
+            <div class="nr-rank">02</div>
+            <div class="nr-info">
+                <div class="nr-flag">🇩🇪</div>
+                <div>
+                    <div class="nr-country" data-i18n="cn.germany">Alemania</div>
+                    <div class="nr-years">1954 · 1974 · 1990 · 2014</div>
+                </div>
+            </div>
+            <div class="nr-cups">
+                <div class="nr-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <div class="nr-cups-num">4</div>
+                <div class="nr-cups-lbl" data-i18n="nations.lbl">Copas del Mundo</div>
+            </div>
+            <div class="nr-bar-wrap"><div class="nr-bar" data-pct="80"></div></div>
+        </div>
+
+        <div class="nr rev d2" style="--nc:#003f9f">
+            <div class="nr-rank">02</div>
+            <div class="nr-info">
+                <div class="nr-flag">🇮🇹</div>
+                <div>
+                    <div class="nr-country" data-i18n="cn.italy">Italia</div>
+                    <div class="nr-years">1934 · 1938 · 1982 · 2006</div>
+                </div>
+            </div>
+            <div class="nr-cups">
+                <div class="nr-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <div class="nr-cups-num">4</div>
+                <div class="nr-cups-lbl" data-i18n="nations.lbl">Copas del Mundo</div>
+            </div>
+            <div class="nr-bar-wrap"><div class="nr-bar" data-pct="80"></div></div>
+        </div>
+
+        <div class="nr rev d3" style="--nc:#74acdf">
+            <div class="nr-rank">04</div>
+            <div class="nr-info">
+                <div class="nr-flag">🇦🇷</div>
+                <div>
+                    <div class="nr-country" data-i18n="cn.argentina">Argentina</div>
+                    <div class="nr-years">1978 · 1986 · 2022</div>
+                </div>
+            </div>
+            <div class="nr-cups">
+                <div class="nr-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <div class="nr-cups-num">3</div>
+                <div class="nr-cups-lbl" data-i18n="nations.lbl">Copas del Mundo</div>
+            </div>
+            <div class="nr-bar-wrap"><div class="nr-bar" data-pct="60"></div></div>
+        </div>
+
+        <div class="nr rev" style="--nc:#0055a4">
+            <div class="nr-rank">05</div>
+            <div class="nr-info">
+                <div class="nr-flag">🇫🇷</div>
+                <div>
+                    <div class="nr-country" data-i18n="cn.france">Francia</div>
+                    <div class="nr-years">1998 · 2018</div>
+                </div>
+            </div>
+            <div class="nr-cups">
+                <div class="nr-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <div class="nr-cups-num">2</div>
+                <div class="nr-cups-lbl" data-i18n="nations.lbl">Copas del Mundo</div>
+            </div>
+            <div class="nr-bar-wrap"><div class="nr-bar" data-pct="40"></div></div>
+        </div>
+
+        <div class="nr rev d1" style="--nc:#5cb8e4">
+            <div class="nr-rank">05</div>
+            <div class="nr-info">
+                <div class="nr-flag">🇺🇾</div>
+                <div>
+                    <div class="nr-country" data-i18n="cn.uruguay">Uruguay</div>
+                    <div class="nr-years">1930 · 1950</div>
+                </div>
+            </div>
+            <div class="nr-cups">
+                <div class="nr-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <div class="nr-cups-num">2</div>
+                <div class="nr-cups-lbl" data-i18n="nations.lbl">Copas del Mundo</div>
+            </div>
+            <div class="nr-bar-wrap"><div class="nr-bar" data-pct="40"></div></div>
+        </div>
+
+        <div class="nr rev d2" style="--nc:#cf081f">
+            <div class="nr-rank">07</div>
+            <div class="nr-info">
+                <div class="nr-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+                <div>
+                    <div class="nr-country" data-i18n="cn.england">Inglaterra</div>
+                    <div class="nr-years">1966</div>
+                </div>
+            </div>
+            <div class="nr-cups">
+                <div class="nr-stars"><i class="fa-solid fa-star"></i></div>
+                <div class="nr-cups-num">1</div>
+                <div class="nr-cups-lbl" data-i18n="nations.lbl.s">Copa del Mundo</div>
+            </div>
+            <div class="nr-bar-wrap"><div class="nr-bar" data-pct="20"></div></div>
+        </div>
+
+        <div class="nr rev d3" style="--nc:#c60b1e">
+            <div class="nr-rank">07</div>
+            <div class="nr-info">
+                <div class="nr-flag">🇪🇸</div>
+                <div>
+                    <div class="nr-country" data-i18n="cn.spain">España</div>
+                    <div class="nr-years">2010</div>
+                </div>
+            </div>
+            <div class="nr-cups">
+                <div class="nr-stars"><i class="fa-solid fa-star"></i></div>
+                <div class="nr-cups-num">1</div>
+                <div class="nr-cups-lbl" data-i18n="nations.lbl.s">Copa del Mundo</div>
+            </div>
+            <div class="nr-bar-wrap"><div class="nr-bar" data-pct="20"></div></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══ QUOTE ═══ -->
+<div class="quote-sec">
+    <div class="q-bg"></div>
+    <div class="q-mark">"</div>
+    <p class="q-text rev" data-i18n-html="quote.text">
+        "El fútbol no es solo un juego.<br>
+        Es una <span class="hl">cultura, una religión</span>,<br>
+        y estos clubes son sus catedrales."
+    </p>
+    <p class="q-by rev d1" data-i18n="quote.by">— El Bello Juego</p>
+</div>
+
+<!-- ═══ PLAYERS ═══ -->
+<section id="players" class="players-sec">
+    <div class="sec-hd rev">
+        <div class="sec-eye" data-i18n="players.eye">Clase Mundial</div>
+        <h2 class="sec-title" data-i18n-html="players.title">TALENTO DE UNA<br><span class="dim">GENERACIÓN</span></h2>
+    </div>
+
+    <div class="players-grid">
+
+        <div class="pc rev">
+            <div class="pc-num">7</div>
+            <div class="pc-pos" data-i18n="pos.forward">Delantero</div>
+            <div class="pc-first">Vinicius</div>
+            <div class="pc-last">JÚNIOR</div>
+            <div class="pc-club" data-i18n="pclub.rm">Real Madrid · España</div>
+            <div class="pc-nat" data-i18n="nat.brazil">🇧🇷 Brasil</div>
+            <div class="pc-stats">
+                <div><div class="pc-sv">24</div><div class="pc-sl" data-i18n="lbl.age">Edad</div></div>
+                <div><div class="pc-sv">★★★</div><div class="pc-sl" data-i18n="lbl.tier">Nivel</div></div>
+            </div>
+        </div>
+
+        <div class="pc rev d1">
+            <div class="pc-num">9</div>
+            <div class="pc-pos" data-i18n="pos.striker">Ariete</div>
+            <div class="pc-first">Erling</div>
+            <div class="pc-last">HAALAND</div>
+            <div class="pc-club" data-i18n="pclub.mc">Manchester City · Inglaterra</div>
+            <div class="pc-nat" data-i18n="nat.norway">🇳🇴 Noruega</div>
+            <div class="pc-stats">
+                <div><div class="pc-sv">25</div><div class="pc-sl" data-i18n="lbl.age">Edad</div></div>
+                <div><div class="pc-sv">★★★</div><div class="pc-sl" data-i18n="lbl.tier">Nivel</div></div>
+            </div>
+        </div>
+
+        <div class="pc rev d2">
+            <div class="pc-num">10</div>
+            <div class="pc-pos" data-i18n="pos.forward">Delantero</div>
+            <div class="pc-first">Kylian</div>
+            <div class="pc-last">MBAPPÉ</div>
+            <div class="pc-club" data-i18n="pclub.rm">Real Madrid · España</div>
+            <div class="pc-nat" data-i18n="nat.france">🇫🇷 Francia</div>
+            <div class="pc-stats">
+                <div><div class="pc-sv">27</div><div class="pc-sl" data-i18n="lbl.age">Edad</div></div>
+                <div><div class="pc-sv">★★★</div><div class="pc-sl" data-i18n="lbl.tier">Nivel</div></div>
+            </div>
+        </div>
+
+        <div class="pc rev d3">
+            <div class="pc-num">5</div>
+            <div class="pc-pos" data-i18n="pos.midfielder">Centrocampista</div>
+            <div class="pc-first">Jude</div>
+            <div class="pc-last">BELLINGHAM</div>
+            <div class="pc-club" data-i18n="pclub.rm">Real Madrid · España</div>
+            <div class="pc-nat" data-i18n="nat.england">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</div>
+            <div class="pc-stats">
+                <div><div class="pc-sv">22</div><div class="pc-sl" data-i18n="lbl.age">Edad</div></div>
+                <div><div class="pc-sv">★★★</div><div class="pc-sl" data-i18n="lbl.tier">Nivel</div></div>
+            </div>
+        </div>
+
+        <div class="pc rev d4">
+            <div class="pc-num">9</div>
+            <div class="pc-pos" data-i18n="pos.striker">Ariete</div>
+            <div class="pc-first">Harry</div>
+            <div class="pc-last">KANE</div>
+            <div class="pc-club" data-i18n="pclub.bay">Bayern Munich · Alemania</div>
+            <div class="pc-nat" data-i18n="nat.england">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</div>
+            <div class="pc-stats">
+                <div><div class="pc-sv">32</div><div class="pc-sl" data-i18n="lbl.age">Edad</div></div>
+                <div><div class="pc-sv">★★★</div><div class="pc-sl" data-i18n="lbl.tier">Nivel</div></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══ LEGENDS ═══ -->
+<section id="leyendas" class="legends-sec">
+    <div class="sec-hd rev">
+        <div class="sec-eye" data-i18n="legends.eye">Los Más Premiados</div>
+        <h2 class="sec-title" data-i18n-html="legends.title">LEYENDAS<br><span class="dim">INMORTALES</span></h2>
+    </div>
+    <div class="legends-grid">
+
+        <!-- Messi -->
+        <div class="lc rev">
+            <div class="lc-head"><div class="lc-nat">🇦🇷</div><div class="lc-era" data-i18n="era.active">Activo</div></div>
+            <div class="lc-name-first">Lionel</div>
+            <div class="lc-name-last">MESSI</div>
+            <div class="lc-club" data-i18n="lclub.messi">Inter Miami · Argentina</div>
+            <div class="lc-awards">
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-award"></i><span data-i18n="award.bd">Balón de Oro</span></div><div class="lc-award-val">×8</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-trophy"></i><span data-i18n="award.wc">Copa del Mundo</span></div><div class="lc-award-val">×1</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-star"></i><span data-i18n="award.cl">Champions League</span></div><div class="lc-award-val">×4</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-futbol"></i><span data-i18n="award.boot">Bota de Oro</span></div><div class="lc-award-val">×6</div></div>
+            </div>
+        </div>
+
+        <!-- Cristiano Ronaldo -->
+        <div class="lc rev d1">
+            <div class="lc-head"><div class="lc-nat">🇵🇹</div><div class="lc-era" data-i18n="era.active">Activo</div></div>
+            <div class="lc-name-first">Cristiano</div>
+            <div class="lc-name-last">RONALDO</div>
+            <div class="lc-club" data-i18n="lclub.cr7">Al-Nassr · Portugal</div>
+            <div class="lc-awards">
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-award"></i><span data-i18n="award.bd">Balón de Oro</span></div><div class="lc-award-val">×5</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-star"></i><span data-i18n="award.cl">Champions League</span></div><div class="lc-award-val">×5</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-futbol"></i><span data-i18n="award.boot">Bota de Oro</span></div><div class="lc-award-val">×4</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-globe"></i><span data-i18n="award.euro">Eurocopa</span></div><div class="lc-award-val">×1</div></div>
+            </div>
+        </div>
+
+        <!-- Pelé -->
+        <div class="lc rev d2">
+            <div class="lc-head"><div class="lc-nat">🇧🇷</div><div class="lc-era" data-i18n="era.legend">Leyenda</div></div>
+            <div class="lc-name-first">Edson Arantes</div>
+            <div class="lc-name-last">PELÉ</div>
+            <div class="lc-club" data-i18n="lclub.pele">Santos FC · Brasil</div>
+            <div class="lc-awards">
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-trophy"></i><span data-i18n="award.wc">Copa del Mundo</span></div><div class="lc-award-val">×3</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-futbol"></i><span data-i18n="award.goals">Goles Oficiales</span></div><div class="lc-award-val">1281</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-award"></i><span data-i18n="award.playerXX">Jugador del Siglo</span></div><div class="lc-award-val">✓</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-star"></i><span data-i18n="award.liga">Títulos de Liga</span></div><div class="lc-award-val">×10</div></div>
+            </div>
+        </div>
+
+        <!-- Zidane -->
+        <div class="lc rev d3">
+            <div class="lc-head"><div class="lc-nat">🇫🇷</div><div class="lc-era" data-i18n="era.legend">Leyenda</div></div>
+            <div class="lc-name-first">Zinedine</div>
+            <div class="lc-name-last">ZIDANE</div>
+            <div class="lc-club" data-i18n="lclub.zidane">Real Madrid · Francia</div>
+            <div class="lc-awards">
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-award"></i><span data-i18n="award.bd">Balón de Oro</span></div><div class="lc-award-val">×1</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-trophy"></i><span data-i18n="award.wc">Copa del Mundo</span></div><div class="lc-award-val">×1</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-globe"></i><span data-i18n="award.euro">Eurocopa</span></div><div class="lc-award-val">×1</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-star"></i><span data-i18n="award.fifawp">FIFA Best</span></div><div class="lc-award-val">×3</div></div>
+            </div>
+        </div>
+
+        <!-- Ronaldo R9 -->
+        <div class="lc rev">
+            <div class="lc-head"><div class="lc-nat">🇧🇷</div><div class="lc-era" data-i18n="era.legend">Leyenda</div></div>
+            <div class="lc-name-first">Ronaldo</div>
+            <div class="lc-name-last">NAZÁRIO</div>
+            <div class="lc-club" data-i18n="lclub.r9">Real Madrid · Brasil</div>
+            <div class="lc-awards">
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-award"></i><span data-i18n="award.bd">Balón de Oro</span></div><div class="lc-award-val">×2</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-trophy"></i><span data-i18n="award.wc">Copa del Mundo</span></div><div class="lc-award-val">×2</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-star"></i><span data-i18n="award.fifawp">FIFA Best</span></div><div class="lc-award-val">×3</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-futbol"></i><span data-i18n="award.boot">Bota de Oro</span></div><div class="lc-award-val">×1</div></div>
+            </div>
+        </div>
+
+        <!-- Ronaldinho -->
+        <div class="lc rev d1">
+            <div class="lc-head"><div class="lc-nat">🇧🇷</div><div class="lc-era" data-i18n="era.legend">Leyenda</div></div>
+            <div class="lc-name-first">Ronaldo de Assis</div>
+            <div class="lc-name-last">RONALDINHO</div>
+            <div class="lc-club" data-i18n="lclub.rdinho">Barcelona · Brasil</div>
+            <div class="lc-awards">
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-award"></i><span data-i18n="award.bd">Balón de Oro</span></div><div class="lc-award-val">×1</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-trophy"></i><span data-i18n="award.wc">Copa del Mundo</span></div><div class="lc-award-val">×1</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-star"></i><span data-i18n="award.cl">Champions League</span></div><div class="lc-award-val">×1</div></div>
+                <div class="lc-award"><div class="lc-award-name"><i class="fa-solid fa-star"></i><span data-i18n="award.fifawp">FIFA Best</span></div><div class="lc-award-val">×2</div></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section id="stats" class="stats-sec">
+    <div class="stats-inner">
+        <div class="stats-copy">
+            <div class="sec-eye rev" style="color:var(--gold)" data-i18n="stats.eye">En Números</div>
+            <h2 class="sec-title rev" style="margin-top:.8rem" data-i18n-html="stats.title">UN LEGADO<br>CONSTRUIDO EN<br><span class="dim">NÚMEROS</span></h2>
+            <p class="rev d1" data-i18n="stats.desc">
+                Estos clubes han moldeado colectivamente la historia del fútbol mundial. Sus vitrinas de trofeos narran décadas de excelencia implacable a lo largo de cuatro continentes y un siglo del bello juego.
+            </p>
+        </div>
+        <div class="stats-nums">
+            <div class="sb rev">
+                <div class="sb-big" data-target="8">0</div>
+                <div class="sb-label" data-i18n="stat.nations">Naciones Representadas</div>
+            </div>
+            <div class="sb rev d1">
+                <div class="sb-big" data-target="47">0</div>
+                <div class="sb-label" data-i18n="stat.cl">Títulos de Champions</div>
+            </div>
+            <div class="sb rev d2">
+                <div class="sb-big" data-target="200">0</div>
+                <div class="sb-label" data-i18n="stat.history">Años de Historia Combinada</div>
+            </div>
+            <div class="sb rev d3">
+                <div class="sb-big" data-target="24">0</div>
+                <div class="sb-label" data-i18n="stat.players">Jugadores de Élite</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<div class="cta-band">
+    <div class="rev">
+        <h3 data-i18n-html="cta.title">EL JUEGO EN SU<br><span>MÁXIMO NIVEL.</span></h3>
+        <p data-i18n="cta.desc">Desde Madrid hasta Riad, desde Buenos Aires hasta Mánchester — los grandes escenarios del fútbol están listos. El mundo observa.</p>
+    </div>
+    <a href="#clubs" class="btn-p rev d1"><span data-i18n-html="cta.btn">Ver Todos los Clubes &nbsp;<i class="fa-solid fa-arrow-right"></i></span></a>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+    <div class="ft-logo">ELITE<span>FC</span></div>
+    <p class="ft-copy" data-i18n-html="ft.copy">© 2025 EliteFC — Un tributo al bello juego.<br>Datos con fines ilustrativos.</p>
+    <ul class="ft-links">
+        <li><a href="#clubs"   data-i18n="nav.clubs">Clubes</a></li>
+        <li><a href="#players" data-i18n="nav.players">Jugadores</a></li>
+        <li><a href="#stats"   data-i18n="nav.stats">Estadísticas</a></li>
+    </ul>
+</footer>
+
+<script>
+/* ════════════════════════════════════════
+   TRANSLATIONS
+════════════════════════════════════════ */
+const translations = {
+  es: {
+    /* nav */
+    'nav.clubs':   'Clubes',
+    'nav.players': 'Jugadores',
+    'nav.stats':   'Estadísticas',
+    'nav.cta':     'Explorar',
+    /* hero */
+    'hero.eye':         'La Élite del Fútbol Mundial',
+    'hero.title':       'LOS<br><span class="acc">MEJORES</span><br><span class="out">DEL MUNDO</span>',
+    'hero.sub':         'Ocho naciones. Ocho dinastías. Los clubes que definen el fútbol al más alto nivel — y los extraordinarios jugadores que los llevan ahí.',
+    'hero.btn.primary': 'Explorar los Clubes',
+    'hero.btn.secondary':'Mejores Jugadores',
+    'hero.stat.nations':'Naciones',
+    'hero.stat.trophies':'Trofeos',
+    'hero.stat.stars':  'Estrellas',
+    'hero.scroll':      'Bajar',
+    /* clubs */
+    'clubs.eye':   'Clubes Dominantes',
+    'clubs.title': 'LOS <span class="dim">OCHO</span> ÉLITE',
+    'clubs.pl-lbl':'Jugadores Clave',
+    /* leagues */
+    'league.rm':   'España · La Liga',
+    'league.mc':   'Inglaterra · Premier League',
+    'league.bay':  'Alemania · Bundesliga',
+    'league.psg':  'Francia · Ligue 1',
+    'league.inter':'Italia · Serie A',
+    'league.fla':  'Brasil · Série A',
+    'league.riv':  'Argentina · Liga Profesional',
+    'league.alh':  'Arabia Saudita · Pro League',
+    /* quote */
+    'quote.text': '"El fútbol no es solo un juego.<br>Es una <span class="hl">cultura, una religión</span>,<br>y estos clubes son sus catedrales."',
+    'quote.by':   '— El Bello Juego',
+    /* players */
+    'players.eye':  'Clase Mundial',
+    'players.title':'TALENTO DE UNA<br><span class="dim">GENERACIÓN</span>',
+    /* positions */
+    'pos.forward':    'Delantero',
+    'pos.striker':    'Ariete',
+    'pos.midfielder': 'Centrocampista',
+    /* player clubs */
+    'pclub.rm':  'Real Madrid · España',
+    'pclub.mc':  'Manchester City · Inglaterra',
+    'pclub.bay': 'Bayern Munich · Alemania',
+    /* nationalities */
+    'nat.brazil':  '🇧🇷 Brasil',
+    'nat.norway':  '🇳🇴 Noruega',
+    'nat.france':  '🇫🇷 Francia',
+    'nat.england': '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra',
+    /* stat labels */
+    'lbl.age':  'Edad',
+    'lbl.tier': 'Nivel',
+    /* stats section */
+    'stats.eye':     'En Números',
+    'stats.title':   'UN LEGADO<br>CONSTRUIDO EN<br><span class="dim">NÚMEROS</span>',
+    'stats.desc':    'Estos clubes han moldeado colectivamente la historia del fútbol mundial. Sus vitrinas de trofeos narran décadas de excelencia implacable a lo largo de cuatro continentes y un siglo del bello juego.',
+    'stat.nations':  'Naciones Representadas',
+    'stat.cl':       'Títulos de Champions',
+    'stat.history':  'Años de Historia Combinada',
+    'stat.players':  'Jugadores de Élite',
+    /* cta */
+    'cta.title': 'EL JUEGO EN SU<br><span>MÁXIMO NIVEL.</span>',
+    'cta.desc':  'Desde Madrid hasta Riad, desde Buenos Aires hasta Mánchester — los grandes escenarios del fútbol están listos. El mundo observa.',
+    'cta.btn':   'Ver Todos los Clubes &nbsp;<i class="fa-solid fa-arrow-right"></i>',
+    /* nav extra */
+    'nav.mundial':  'Mundial',
+    'nav.legends':  'Leyendas',
+    /* nations */
+    'nations.eye':  'Campeones del Mundo',
+    'nations.title':'NACIONES CON<br><span class="dim">MÁS COPAS</span>',
+    'nations.lbl':  'Copas del Mundo',
+    'nations.lbl.s':'Copa del Mundo',
+    'cn.brazil':    'Brasil',
+    'cn.germany':   'Alemania',
+    'cn.italy':     'Italia',
+    'cn.argentina': 'Argentina',
+    'cn.france':    'Francia',
+    'cn.uruguay':   'Uruguay',
+    'cn.england':   'Inglaterra',
+    'cn.spain':     'España',
+    /* legends */
+    'legends.eye':  'Los Más Premiados',
+    'legends.title':'LEYENDAS<br><span class="dim">INMORTALES</span>',
+    'era.active':   'Activo',
+    'era.legend':   'Leyenda',
+    'lclub.messi':  'Inter Miami · Argentina',
+    'lclub.cr7':    'Al-Nassr · Portugal',
+    'lclub.pele':   'Santos FC · Brasil',
+    'lclub.zidane': 'Real Madrid · Francia',
+    'lclub.r9':     'Real Madrid · Brasil',
+    'lclub.rdinho': 'Barcelona · Brasil',
+    'award.bd':     'Balón de Oro',
+    'award.wc':     'Copa del Mundo',
+    'award.cl':     'Champions League',
+    'award.boot':   'Bota de Oro',
+    'award.euro':   'Eurocopa',
+    'award.fifawp': 'FIFA Best',
+    'award.goals':  'Goles Oficiales',
+    'award.playerXX':'Jugador del Siglo',
+    'award.liga':   'Títulos de Liga',
+    /* footer */
+    'ft.copy':   '© 2025 EliteFC — Un tributo al bello juego.<br>Datos con fines ilustrativos.',
+  },
+  en: {
+    /* nav */
+    'nav.clubs':   'Clubs',
+    'nav.players': 'Players',
+    'nav.stats':   'Stats',
+    'nav.cta':     'Explore',
+    /* hero */
+    'hero.eye':         "The World's Football Elite",
+    'hero.title':       'THE<br><span class="acc">FINEST</span><br><span class="out">ON EARTH</span>',
+    'hero.sub':         'Eight nations. Eight dynasties. The clubs that define football at the highest level — and the extraordinary players who carry them there.',
+    'hero.btn.primary': 'Explore the Clubs',
+    'hero.btn.secondary':'Top Players',
+    'hero.stat.nations':'Nations',
+    'hero.stat.trophies':'Trophies',
+    'hero.stat.stars':  'Stars',
+    'hero.scroll':      'Scroll',
+    /* clubs */
+    'clubs.eye':   'Dominant Clubs',
+    'clubs.title': 'THE <span class="dim">ELITE</span> EIGHT',
+    'clubs.pl-lbl':'Key Players',
+    /* leagues */
+    'league.rm':   'Spain · La Liga',
+    'league.mc':   'England · Premier League',
+    'league.bay':  'Germany · Bundesliga',
+    'league.psg':  'France · Ligue 1',
+    'league.inter':'Italy · Serie A',
+    'league.fla':  'Brazil · Série A',
+    'league.riv':  'Argentina · Liga Profesional',
+    'league.alh':  'Saudi Arabia · Pro League',
+    /* quote */
+    'quote.text': '"Football is not just a game.<br>It\'s a <span class="hl">culture, a religion</span>,<br>and these clubs are its cathedrals."',
+    'quote.by':   '— The Beautiful Game',
+    /* players */
+    'players.eye':  'World Class',
+    'players.title':'DEFINING<br><span class="dim">GENERATIONAL</span> TALENT',
+    /* positions */
+    'pos.forward':    'Forward',
+    'pos.striker':    'Striker',
+    'pos.midfielder': 'Midfielder',
+    /* player clubs */
+    'pclub.rm':  'Real Madrid · Spain',
+    'pclub.mc':  'Manchester City · England',
+    'pclub.bay': 'Bayern Munich · Germany',
+    /* nationalities */
+    'nat.brazil':  '🇧🇷 Brazil',
+    'nat.norway':  '🇳🇴 Norway',
+    'nat.france':  '🇫🇷 France',
+    'nat.england': '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England',
+    /* stat labels */
+    'lbl.age':  'Age',
+    'lbl.tier': 'Tier',
+    /* stats section */
+    'stats.eye':     'By The Numbers',
+    'stats.title':   'A LEGACY<br>BUILT IN<br><span class="dim">NUMBERS</span>',
+    'stats.desc':    'These clubs have collectively shaped the history of world football. Their trophy cabinets tell stories of decades of relentless excellence, spanning four continents and a century of the beautiful game.',
+    'stat.nations':  'Nations Represented',
+    'stat.cl':       'Champions League Titles',
+    'stat.history':  'Years of Combined History',
+    'stat.players':  'World-Class Players Featured',
+    /* cta */
+    'cta.title': 'THE GAME AT ITS<br><span>HIGHEST LEVEL.</span>',
+    'cta.desc':  "From Madrid to Riyadh, from Buenos Aires to Manchester — football's greatest stages are set. The world is watching.",
+    'cta.btn':   'View All Clubs &nbsp;<i class="fa-solid fa-arrow-right"></i>',
+    /* nav extra */
+    'nav.mundial':  'World Cup',
+    'nav.legends':  'Legends',
+    /* nations */
+    'nations.eye':  'World Champions',
+    'nations.title':'NATIONS WITH<br><span class="dim">MOST CUPS</span>',
+    'nations.lbl':  'World Cups',
+    'nations.lbl.s':'World Cup',
+    'cn.brazil':    'Brazil',
+    'cn.germany':   'Germany',
+    'cn.italy':     'Italy',
+    'cn.argentina': 'Argentina',
+    'cn.france':    'France',
+    'cn.uruguay':   'Uruguay',
+    'cn.england':   'England',
+    'cn.spain':     'Spain',
+    /* legends */
+    'legends.eye':  'Most Decorated',
+    'legends.title':'IMMORTAL<br><span class="dim">LEGENDS</span>',
+    'era.active':   'Active',
+    'era.legend':   'Legend',
+    'lclub.messi':  'Inter Miami · Argentina',
+    'lclub.cr7':    'Al-Nassr · Portugal',
+    'lclub.pele':   'Santos FC · Brazil',
+    'lclub.zidane': 'Real Madrid · France',
+    'lclub.r9':     'Real Madrid · Brazil',
+    'lclub.rdinho': 'Barcelona · Brazil',
+    'award.bd':     'Ballon d\'Or',
+    'award.wc':     'World Cup',
+    'award.cl':     'Champions League',
+    'award.boot':   'Golden Boot',
+    'award.euro':   'Euro Cup',
+    'award.fifawp': 'FIFA Best',
+    'award.goals':  'Official Goals',
+    'award.playerXX':'Player of the Century',
+    'award.liga':   'League Titles',
+    /* footer */
+    'ft.copy':   '© 2025 EliteFC — A tribute to the beautiful game.<br>All data for illustrative purposes.',
+  }
+};
+
+/* ════════════════════════════════════════
+   APPLY LANGUAGE
+════════════════════════════════════════ */
+let currentLang = 'es';
+
+function applyLang(lang) {
+    const t = translations[lang];
+    document.documentElement.lang = lang;
+    document.title = lang === 'es'
+        ? 'ELITE FC — Los Clubes de Fútbol Más Poderosos del Mundo'
+        : 'ELITE FC — The World\'s Dominant Football Clubs';
+
+    /* plain text nodes */
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    /* innerHTML nodes (contain spans / br) */
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.dataset.i18nHtml;
+        if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+
+    /* toggle button visual state */
+    document.querySelectorAll('.lang-opt').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    currentLang = lang;
+    localStorage.setItem('elitefc-lang', lang);
+}
+
+/* ── init with saved preference ── */
+const savedLang = localStorage.getItem('elitefc-lang') || 'es';
+applyLang(savedLang);
+
+/* ── toggle handler ── */
+document.getElementById('langToggle').addEventListener('click', () => {
+    applyLang(currentLang === 'es' ? 'en' : 'es');
+});
+
+/* ════════════════════════════════════════
+   CUSTOM CURSOR
+════════════════════════════════════════ */
+const cur  = document.getElementById('cur');
+const curR = document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cur.style.left = (mx - 3.5) + 'px';
+    cur.style.top  = (my - 3.5) + 'px';
+});
+
+(function animR(){
+    rx += (mx - rx) * .12;
+    ry += (my - ry) * .12;
+    curR.style.left = rx + 'px';
+    curR.style.top  = ry + 'px';
+    requestAnimationFrame(animR);
+})();
+
+document.querySelectorAll('a,.tc,.pc,.lang-toggle').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.style.transform='scale(2.2)'; curR.style.width='46px'; curR.style.height='46px'; curR.style.opacity='1'; });
+    el.addEventListener('mouseleave', () => { cur.style.transform='scale(1)';   curR.style.width='30px'; curR.style.height='30px'; curR.style.opacity='.55'; });
+});
+
+/* ════════════════════════════════════════
+   NAVBAR SCROLL
+════════════════════════════════════════ */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+    navEl.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ════════════════════════════════════════
+   REVEAL ON SCROLL
+════════════════════════════════════════ */
+const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rev').forEach(el => revObs.observe(el));
+
+/* ════════════════════════════════════════
+   COUNTER ANIMATION
+════════════════════════════════════════ */
+function counter(el, target, dur=1600){
+    const t0 = performance.now();
+    (function tick(now){
+        const p = Math.min((now - t0) / dur, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(e * target);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+    })(performance.now());
+}
+
+const cntObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            counter(e.target, +e.target.dataset.target);
+            cntObs.unobserve(e.target);
+        }
+    });
+}, { threshold: .5 });
+document.querySelectorAll('[data-target]').forEach(el => cntObs.observe(el));
+
+/* ════════════════════════════════════════
+   BAR FILL ANIMATION (nations)
+════════════════════════════════════════ */
+const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            const bar = e.target.querySelector('.nr-bar');
+            if (bar) setTimeout(() => { bar.style.width = bar.dataset.pct + '%'; }, 180);
+            barObs.unobserve(e.target);
+        }
+    });
+}, { threshold: .3 });
+document.querySelectorAll('.nr').forEach(el => barObs.observe(el));
+</script>
+</body>
+</html>
